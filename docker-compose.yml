@@ -1,0 +1,17 @@
+# docker-compose.yml ของสไตล์รันเบสอย่างเดียว
+services:
+  db_engine:
+    image: postgres:15-alpine
+    container_name: blog_db_engine
+    environment:
+      POSTGRES_USER: postgres_admin
+      POSTGRES_PASSWORD: secure_blog_pass
+      POSTGRES_DB: blog_repository
+    ports:
+      - '5432:5432'
+    volumes:
+      - persistent_postgres_storage:/var/lib/postgresql/data
+
+volumes:
+  persistent_postgres_storage:
+    name: blog_data_persistence
